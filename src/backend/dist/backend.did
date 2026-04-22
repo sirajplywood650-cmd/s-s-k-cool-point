@@ -1,0 +1,136 @@
+type Timestamp = int;
+type ServiceType = 
+ variant {
+   AnnualMaintenance;
+   DeepCleaning;
+   GasRefill;
+   Installation;
+   Repair;
+ };
+type ServiceBookingInput = 
+ record {
+   acModel: text;
+   address: text;
+   customerName: text;
+   notes: text;
+   phone: text;
+   preferredDate: text;
+   preferredTime: text;
+   serviceType: ServiceType;
+ };
+type ServiceBooking = 
+ record {
+   acModel: text;
+   address: text;
+   createdAt: Timestamp;
+   customerName: text;
+   id: BookingId;
+   notes: text;
+   phone: text;
+   preferredDate: text;
+   preferredTime: text;
+   serviceType: ServiceType;
+   status: BookingStatus;
+ };
+type ProductInput = 
+ record {
+   acType: AcType;
+   brand: text;
+   capacityTons: float64;
+   condition: Condition;
+   description: text;
+   imageUrl: text;
+   inStock: bool;
+   model: text;
+   name: text;
+   originalPrice: opt nat;
+   price: nat;
+ };
+type ProductId = nat;
+type ProductFilter = 
+ record {
+   acType: opt AcType;
+   condition: opt Condition;
+   maxCapacity: opt float64;
+   maxPrice: opt nat;
+   minCapacity: opt float64;
+   minPrice: opt nat;
+ };
+type Product = 
+ record {
+   acType: AcType;
+   brand: text;
+   capacityTons: float64;
+   condition: Condition;
+   createdAt: Timestamp;
+   description: text;
+   id: ProductId;
+   imageUrl: text;
+   inStock: bool;
+   model: text;
+   name: text;
+   originalPrice: opt nat;
+   price: nat;
+ };
+type InquiryType = 
+ variant {
+   Complaint;
+   General;
+   ProductQuery;
+   ServiceQuery;
+ };
+type InquiryId = nat;
+type ContactInquiryInput = 
+ record {
+   email: text;
+   inquiryType: InquiryType;
+   message: text;
+   name: text;
+   phone: text;
+ };
+type ContactInquiry = 
+ record {
+   createdAt: Timestamp;
+   email: text;
+   id: InquiryId;
+   inquiryType: InquiryType;
+   message: text;
+   name: text;
+   phone: text;
+ };
+type Condition = 
+ variant {
+   New;
+   Refurbished;
+ };
+type BookingStatus = 
+ variant {
+   Completed;
+   Confirmed;
+   Pending;
+   TechnicianAssigned;
+ };
+type BookingId = nat;
+type AcType = 
+ variant {
+   Inverter;
+   Split;
+   Window;
+ };
+service : {
+  addProduct: (input: ProductInput) -> (Product);
+  getBooking: (id: BookingId) -> (opt ServiceBooking) query;
+  getInquiry: (id: InquiryId) -> (opt ContactInquiry);
+  getProduct: (id: ProductId) -> (opt Product) query;
+  isAdmin: () -> (bool) query;
+  listAllBookings: () -> (vec ServiceBooking);
+  listAllInquiries: () -> (vec ContactInquiry);
+  listProducts: (filter: ProductFilter) -> (vec Product) query;
+  registerAdmin: () -> (bool);
+  removeProduct: (id: ProductId) -> (bool);
+  submitBooking: (input: ServiceBookingInput) -> (ServiceBooking);
+  submitInquiry: (input: ContactInquiryInput) -> (ContactInquiry);
+  updateBookingStatus: (id: BookingId, status: BookingStatus) ->
+   (opt ServiceBooking);
+  updateProduct: (id: ProductId, input: ProductInput) -> (opt Product);
+}

@@ -1,0 +1,101 @@
+// Version: 1.0.0
+type AcType__312149215 = {#Inverter; #Split; #Window};
+type BookingId__572944220 = Nat;
+type BookingStatus__866642965 =
+  {#Completed; #Confirmed; #Pending; #TechnicianAssigned};
+type Condition__19811531 = {#New; #Refurbished};
+type ContactInquiry__747766738 =
+  {
+    createdAt : Timestamp__301639476;
+    email : Text;
+    id : InquiryId__340326671;
+    inquiryType : InquiryType__249218239;
+    message : Text;
+    name : Text;
+    phone : Text
+  };
+type Data__159895909<T> = {var count : Nat__490723111; elements : [var ?T]};
+type InquiryId__340326671 = Nat;
+type InquiryType__249218239 =
+  {#Complaint; #General; #ProductQuery; #ServiceQuery};
+type Internal__667636161<T> =
+  {children : [var ?Node__92254746<T>]; data : Data__159895909<T>};
+type Leaf__520550824<T> = {data : Data__159895909<T>};
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__92254746<T> =
+  {#internal : Internal__667636161<T>; #leaf : Leaf__520550824<T>};
+type ProductId__160010635 = Nat;
+type Product__389207432 =
+  {
+    acType : AcType__312149215;
+    brand : Text;
+    capacityTons : Float;
+    condition : Condition__19811531;
+    createdAt : Timestamp__301639476;
+    description : Text;
+    id : ProductId__160010635;
+    imageUrl : Text;
+    inStock : Bool;
+    model : Text;
+    name : Text;
+    originalPrice : ?Nat;
+    price : Nat
+  };
+type ServiceBooking__43332996 =
+  {
+    acModel : Text;
+    address : Text;
+    createdAt : Timestamp__301639476;
+    customerName : Text;
+    id : BookingId__572944220;
+    notes : Text;
+    phone : Text;
+    preferredDate : Text;
+    preferredTime : Text;
+    serviceType : ServiceType__440917733;
+    status : BookingStatus__866642965
+  };
+type ServiceType__440917733 =
+  {#AnnualMaintenance; #DeepCleaning; #GasRefill; #Installation; #Repair};
+type Timestamp__301639476 = Int;
+actor {
+  stable admins :
+    {var root : Node__92254746<Principal>; var size : Nat__490723111};
+  stable bookings :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?ServiceBooking__43332996]];
+      var elementIndex : Nat__490723111
+    };
+  stable inquiries :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?ContactInquiry__747766738]];
+      var elementIndex : Nat__490723111
+    };
+  stable nextBookingId :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Nat]];
+      var elementIndex : Nat__490723111
+    };
+  stable nextInquiryId :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Nat]];
+      var elementIndex : Nat__490723111
+    };
+  stable nextProductId :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Nat]];
+      var elementIndex : Nat__490723111
+    };
+  stable products :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Product__389207432]];
+      var elementIndex : Nat__490723111
+    }
+};

@@ -1,0 +1,165 @@
+@import url("https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-display: "Figtree", sans-serif;
+    --font-body: "DM Sans", sans-serif;
+    --font-mono: "Geist Mono", monospace;
+    --radius: 0.625rem;
+
+    --background: 0.98 0.01 250;
+    --foreground: 0.15 0.02 260;
+    --card: 0.995 0.005 250;
+    --card-foreground: 0.15 0.02 260;
+    --popover: 0.995 0.005 250;
+    --popover-foreground: 0.15 0.02 260;
+
+    --primary: 0.42 0.18 262;
+    --primary-foreground: 0.98 0.01 250;
+
+    --secondary: 0.92 0.08 30;
+    --secondary-foreground: 0.2 0.08 30;
+    --muted: 0.92 0.02 250;
+    --muted-foreground: 0.5 0.02 250;
+
+    --accent: 0.58 0.24 146;
+    --accent-foreground: 0.98 0.01 250;
+
+    --destructive: 0.55 0.22 25;
+    --destructive-foreground: 0.98 0 0;
+
+    --success: 0.62 0.23 142;
+    --success-foreground: 0.98 0.01 250;
+
+    --warning: 0.68 0.2 70;
+    --warning-foreground: 0.15 0.02 260;
+
+    --border: 0.88 0.02 250;
+    --input: 0.92 0.02 250;
+    --ring: 0.42 0.18 262;
+
+    --chart-1: 0.62 0.23 142;
+    --chart-2: 0.42 0.18 262;
+    --chart-3: 0.58 0.24 30;
+    --chart-4: 0.68 0.2 70;
+    --chart-5: 0.52 0.19 200;
+
+    --sidebar: 0.995 0.005 250;
+    --sidebar-foreground: 0.15 0.02 260;
+    --sidebar-primary: 0.42 0.18 262;
+    --sidebar-primary-foreground: 0.98 0.01 250;
+    --sidebar-accent: 0.58 0.24 30;
+    --sidebar-accent-foreground: 0.15 0.02 260;
+    --sidebar-border: 0.88 0.02 250;
+    --sidebar-ring: 0.42 0.18 262;
+  }
+
+  .dark {
+    --background: 0.12 0.02 260;
+    --foreground: 0.92 0.02 250;
+    --card: 0.16 0.03 260;
+    --card-foreground: 0.92 0.02 250;
+    --popover: 0.2 0.02 260;
+    --popover-foreground: 0.92 0.02 250;
+
+    --primary: 0.68 0.18 262;
+    --primary-foreground: 0.12 0.02 260;
+
+    --secondary: 0.24 0.08 30;
+    --secondary-foreground: 0.88 0.08 30;
+    --muted: 0.22 0.02 260;
+    --muted-foreground: 0.58 0.02 250;
+
+    --accent: 0.72 0.24 146;
+    --accent-foreground: 0.12 0.02 260;
+
+    --destructive: 0.65 0.19 22;
+    --destructive-foreground: 0.12 0.02 260;
+
+    --success: 0.76 0.23 142;
+    --success-foreground: 0.12 0.02 260;
+
+    --warning: 0.78 0.18 70;
+    --warning-foreground: 0.12 0.02 260;
+
+    --border: 0.26 0.02 260;
+    --input: 0.22 0.02 260;
+    --ring: 0.68 0.18 262;
+
+    --chart-1: 0.76 0.23 142;
+    --chart-2: 0.68 0.18 262;
+    --chart-3: 0.72 0.24 30;
+    --chart-4: 0.78 0.18 70;
+    --chart-5: 0.65 0.19 200;
+
+    --sidebar: 0.16 0.03 260;
+    --sidebar-foreground: 0.92 0.02 250;
+    --sidebar-primary: 0.68 0.18 262;
+    --sidebar-primary-foreground: 0.12 0.02 260;
+    --sidebar-accent: 0.72 0.24 30;
+    --sidebar-accent-foreground: 0.88 0.08 30;
+    --sidebar-border: 0.26 0.02 260;
+    --sidebar-ring: 0.68 0.18 262;
+  }
+
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+}
+
+@layer utilities {
+  .transition-smooth {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* ── Condition Badges ── */
+  .badge-new {
+    @apply inline-flex items-center gap-1 px-2.5 py-0.5 bg-primary text-primary-foreground text-xs font-bold rounded-sm tracking-wide uppercase;
+  }
+
+  .badge-refurbished {
+    @apply inline-flex items-center gap-1 px-2.5 py-0.5 bg-success text-success-foreground text-xs font-bold rounded-sm tracking-wide uppercase;
+  }
+
+  .badge-savings {
+    @apply inline-flex items-center gap-1 px-2.5 py-0.5 bg-success text-success-foreground text-xs font-bold rounded-sm;
+  }
+
+  /* ── Surface utilities ── */
+  .surface-elevated {
+    @apply bg-card border border-border shadow-sm;
+  }
+
+  .surface-muted {
+    @apply bg-muted/20;
+  }
+
+  /* ── Typography ── */
+  .text-emphasis {
+    @apply text-lg font-bold text-primary;
+  }
+
+  /* ── Savings overlay on product cards ── */
+  .savings-overlay {
+    @apply absolute top-0 left-0 bg-success text-success-foreground text-xs font-bold px-3 py-1.5 rounded-br-lg;
+  }
+
+  .condition-overlay {
+    @apply absolute top-0 right-0 text-xs font-bold px-3 py-1.5 rounded-bl-lg;
+  }
+
+  .condition-overlay-new {
+    @apply condition-overlay bg-primary text-primary-foreground;
+  }
+
+  .condition-overlay-refurb {
+    @apply condition-overlay bg-success text-success-foreground;
+  }
+}
